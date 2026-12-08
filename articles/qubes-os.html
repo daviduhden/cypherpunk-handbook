@@ -478,21 +478,21 @@
         dismissive: "A hypervisor escape is rare," "these attacks are difficult
         to carry out," or "you have no reason to worry about it." That misses
         the point entirely. Definition: a hypervisor escape is any crossing of
-        the guest/host isolation boundary: unauthorized modification of host
-        or other-guest memory or state, code execution in a host-side
-        component, or privilege escalation to host control. Host DoS and
-        information disclosure are escapes too, but they are counted
-        separately and excluded from these figures.</p>
+        the guest/host isolation boundary: unauthorized modification of host or
+        other-guest memory or state, code execution in a host-side component,
+        or privilege escalation to host control. Host DoS and information
+        disclosure are escapes too, but they are counted separately and
+        excluded from these figures.</p>
 
         <p>Xen has 507 published XSAs since 2011. Sixty-two confirmed Xen-only
-        vulnerabilities meet that definition. Thirty more confirmed escapes
-        are QEMU or Xen toolstack bugs that let a guest reach the host. KVM's
-        kernel has seven confirmed guest-to-host escapes. QEMU-only has 35
-        (36 minus one information-disclosure CVE). Qubes uses QEMU for
-        sys-net, sys-usb, Windows and standalones, so the QEMU attack surface
-        is part of the Qubes stack. The Qubes problem is the size of the
-        trusted stack and the impact when one escape succeeds, not only a Xen
-        escape epidemic.</p>
+        vulnerabilities meet that definition. Thirty more confirmed escapes are
+        QEMU or Xen toolstack bugs that let a guest reach the host. KVM's
+        kernel has seven confirmed guest-to-host escapes. QEMU-only has 35 (36
+        minus one information-disclosure CVE). Qubes uses QEMU for sys-net,
+        sys-usb, Windows and standalones, so the QEMU attack surface is part of
+        the Qubes stack. The Qubes problem is the size of the trusted stack and
+        the impact when one escape succeeds, not only a Xen escape
+        epidemic.</p>
 
         <p>That split is the argument: 30 of the 92 confirmed Xen escapes are
         not Xen hypervisor bugs. They are QEMU and toolstack bugs. The entire
@@ -500,18 +500,18 @@
         code.</p>
 
         <p><strong>Verification.</strong> Xen-only: XSA-3, 7, 15, 18, 47, 64,
-        78, 80, 83, 98, 124, 148, 155, 163, 167, 182, 185, 186, 195, 212,
-        213, 214, 215, 217, 222, 224, 227, 228, 234, 241, 244, 247, 260,
-        285, 288, 299, 302, 303, 306, 310, 328, 373, 378, 379, 384, 387,
-        390, 393, 401, 402, 442, 472, 475, 480, 490, 493, 494, 500, 501,
-        516, 517; CVE-2008-3687. QEMU/toolstack: XSA-19, 55, 57, 61, 86,
-        99, 109, 133, 135, 138, 139, 162, 164, 175, 197, 198, 208, 209,
-        270, 322, 353, 417, 443, 478, 497, 502, 508, 513, 521;
-        CVE-2007-4993. KVM: CVE-2021-3653, CVE-2021-3656, CVE-2021-4093,
-        CVE-2023-4155, CVE-2026-46316, CVE-2026-53359 and CVE-2026-64561.
-        Sources: <a href="https://xenbits.xen.org/xsa/">Xen XSA index</a>,
-        <a href="https://github.com/charlesfg/xenAdvisoryStudy">XSA impact
-        corpus</a>, <a href="https://nvd.nist.gov/">NVD</a>.</p>
+        78, 80, 83, 98, 124, 148, 155, 163, 167, 182, 185, 186, 195, 212, 213,
+        214, 215, 217, 222, 224, 227, 228, 234, 241, 244, 247, 260, 285, 288,
+        299, 302, 303, 306, 310, 328, 373, 378, 379, 384, 387, 390, 393, 401,
+        402, 442, 472, 475, 480, 490, 493, 494, 500, 501, 516, 517;
+        CVE-2008-3687. QEMU/toolstack: XSA-19, 55, 57, 61, 86, 99, 109, 133,
+        135, 138, 139, 162, 164, 175, 197, 198, 208, 209, 270, 322, 353, 417,
+        443, 478, 497, 502, 508, 513, 521; CVE-2007-4993. KVM: CVE-2021-3653,
+        CVE-2021-3656, CVE-2021-4093, CVE-2023-4155, CVE-2026-46316,
+        CVE-2026-53359 and CVE-2026-64561. Sources: <a href=
+        "https://xenbits.xen.org/xsa/">Xen XSA index</a>, <a href=
+        "https://github.com/charlesfg/xenAdvisoryStudy">XSA impact corpus</a>,
+        <a href="https://nvd.nist.gov/">NVD</a>.</p>
 
         <p>If this model becomes more popular (and it is), attackers will have
         more reason to target hypervisors, especially Xen. Qubes OS also does
@@ -913,7 +913,8 @@
           </li>
 
           <li>
-            <a href="https://github.com/QubesOS/qubes-antievilmaid">qubes-antievilmaid
+            <a href=
+            "https://github.com/QubesOS/qubes-antievilmaid">qubes-antievilmaid
             (GitHub)</a>
           </li>
 
@@ -1598,11 +1599,11 @@
         <p>This is the key point of the section: hypervisor trust is a critical
         assumption that cannot be ignored. What guarantees Xen security?</p>
 
-        <p>The code? No, it was written in C/Assembly, so no memory
-        security, and it is also not formally verified. Isolation then? No, a
-        type-1 hypervisor runs on bare metal, has full access to the hardware
-        and control of the devices. Randomization? No. Obscurity? Yes, that is
-        it. Most malware is not designed to attack hypervisors, and attackers
+        <p>The code? No, it was written in C/Assembly, so no memory security,
+        and it is also not formally verified. Isolation then? No, a type-1
+        hypervisor runs on bare metal, has full access to the hardware and
+        control of the devices. Randomization? No. Obscurity? Yes, that is it.
+        Most malware is not designed to attack hypervisors, and attackers
         almost always expect to be on a non-virtualized operating system.</p>
 
         <h3 id="qubes-security-by-randomization">Security by Obscurity (or
@@ -1805,8 +1806,8 @@
         management tools, hypercalls, etc.), since not even the /boot partition
         can be encrypted, and what do you do to mitigate this? Nothing. While
         base Qubes does not require a TPM or Intel ME, AEM does: it needs TPM
-        1.2 and Intel TXT, and TXT runs on ME, which makes ME part of the attack
-        surface.</p>
+        1.2 and Intel TXT, and TXT runs on ME, which makes ME part of the
+        attack surface.</p>
 
         <p>In fact, everything related to hardware can increase the attack
         surface of Qubes OS, as it is the OS that most requires specific
@@ -1904,10 +1905,11 @@
 
         <p>For instance, KVM, vmm (OpenBSD), and bhyve are kernel modules that
         effectively convert the host operating system into a type-1 hypervisor.
-        And this is arguably safer than type-1 hypervisors like Xen, as the host kernel
-        can directly control and isolate resources/permissions given to the
-        hypervisor, and therefore has more control over it. KVM's kernel has
-        seven confirmed guest-to-host escapes; the Xen hypervisor has 62.</p>
+        And this is arguably safer than type-1 hypervisors like Xen, as the
+        host kernel can directly control and isolate resources/permissions
+        given to the hypervisor, and therefore has more control over it. KVM's
+        kernel has seven confirmed guest-to-host escapes; the Xen hypervisor
+        has 62.</p>
 
         <p>Paravirtualization is not the weak mode here. Qubes 4.0+ runs
         ordinary qubes in PVH; the HVM qubes (Windows, sys-net, sys-usb) are
@@ -2510,9 +2512,9 @@
         <p>"Qubes OS allows you to use OpenBSD and all these other operating
         systems inside qubes," you might say. But no, it doesn't. Official
         templates are Fedora and Debian. Whonix is supported by the Whonix
-        project. Windows runs as an HVM qube with Qubes Windows Tools, not as
-        a template. Community templates get no Qubes updates, are not tested
-        by Qubes OS developers, and further diminish trust.</p>
+        project. Windows runs as an HVM qube with Qubes Windows Tools, not as a
+        template. Community templates get no Qubes updates, are not tested by
+        Qubes OS developers, and further diminish trust.</p>
 
         <blockquote>
           <p>In all cases, the Qubes OS Project does not provide updates for
@@ -2539,9 +2541,8 @@
         You can't accumulate more and more code and think that this will give
         you security; it's totally the opposite. Qubes templates are limited.
         They run modified versions of OSes; all of this is harmful when it
-        comes to security, as I said many times before. And
-        again, what protects the hypervisor from the guest operating
-        system?</p>
+        comes to security, as I said many times before. And again, what
+        protects the hypervisor from the guest operating system?</p>
 
         <p>Qubes OS could improve on this point if it followed the model of a
         microkernel operating system that has a secure Type-1 hypervisor that
@@ -2717,8 +2718,8 @@
         "./openbsd.html">Why OpenBSD stands alone</a></p>
 
         <p>OpenBSD is excellent on servers, but it's also a good choice for
-        desktops (I use it myself for daily
-        driving, and I'm writing this article on it).</p>
+        desktops (I use it myself for daily driving, and I'm writing this
+        article on it).</p>
 
         <p>As I said before, for virtualization, OpenBSD relies on the vmm(4)
         hypervisor and vmd(8) daemon. Virtual machines can be orchestrated with
@@ -2740,13 +2741,13 @@
 
         <p>FreeBSD has "jails," a complete, mature OS-level isolation and
         virtualization mechanism. This provides a high level of isolation
-        (through sandboxing),
-        although it is not configured by default. Jails virtualize access to
-        the file system, the set of users, and the networking subsystem. This
-        allows you to isolate the base system, services, network, and Linux
-        binaries in a very secure way, without depending on a hypervisor. You
-        can achieve much more compartmentalization than with Qubes OS and in a
-        much simpler way, without spending many resources. <a href=
+        (through sandboxing), although it is not configured by default. Jails
+        virtualize access to the file system, the set of users, and the
+        networking subsystem. This allows you to isolate the base system,
+        services, network, and Linux binaries in a very secure way, without
+        depending on a hypervisor. You can achieve much more
+        compartmentalization than with Qubes OS and in a much simpler way,
+        without spending many resources. <a href=
         "https://docs.freebsd.org/en/books/handbook/jails/">FreeBSD Handbook:
         Jails</a></p>
 
@@ -3131,15 +3132,15 @@
 
         <p>Proxmox VE is the answer for anyone who wants to escape Qubes OS
         without sacrificing virtualization-based isolation. Built on a Debian
-        base with a hardened Ubuntu LTS kernel. KVM converts the Linux
-        kernel into a type-1 hypervisor, allowing the host OS to directly
-        control and isolate resources given to VMs.</p>
+        base with a hardened Ubuntu LTS kernel. KVM converts the Linux kernel
+        into a type-1 hypervisor, allowing the host OS to directly control and
+        isolate resources given to VMs.</p>
 
         <p>The security model is simpler: a hardened Debian host running KVM,
-        without Xen's extra virtualization surface, grant tables, or
-        hypercall interfaces. Every VM runs fully hardware-virtualized, so no
-        modified templates are required. You get virtualization without
-        Qubes' compromised security trade-offs.</p>
+        without Xen's extra virtualization surface, grant tables, or hypercall
+        interfaces. Every VM runs fully hardware-virtualized, so no modified
+        templates are required. You get virtualization without Qubes'
+        compromised security trade-offs.</p>
 
         <p>By design, Proxmox is an enterprise virtualization platform with
         commercial support, SLAs, and certified hardware compatibility lists.
