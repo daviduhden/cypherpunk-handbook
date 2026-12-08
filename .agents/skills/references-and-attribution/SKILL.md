@@ -32,6 +32,9 @@ This skill governs how the source and its terms are recorded.
 - There is no repository-wide image credit file, and published articles
   currently carry no image credits. Do not invent one. If you add a
   third-party asset, obtain and record its actual license and attribution.
+- For OpenPGP downloads on `contact.html`, use local public exports and verify
+  each link's displayed primary fingerprint with
+  `gpg --show-keys --with-fingerprint <public-key-file>`.
 - The archive public key is a `signify` key and is separate from the PGP key on
   `contact.html`. Do not conflate them.
 
