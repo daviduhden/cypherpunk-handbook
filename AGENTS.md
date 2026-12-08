@@ -116,6 +116,8 @@ build-like steps, and they modify tracked files.
   centered headings above their tables; `figcaption` elements are centered,
   italic subheadings below their images. Keep these styles on the elements
   rather than adding presentational markup to page HTML.
+- Let inline code wrap long tokens. Keep preformatted lines intact and confine
+  horizontal scrolling to the code block within the main content panel.
 - Respect the site license in `license.html`. Scripts and `styles.css` are
   separately ISC-like; do not relicense either. Content outside the site
   license needs an explicit `EXCEPTIONS:` notice as described in

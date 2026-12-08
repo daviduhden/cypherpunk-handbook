@@ -129,7 +129,7 @@ html, body, p, li, h1, h2, h3, h4, h5, h6 {
   hyphens: auto;
 }
 
-/* Protect code and pre from forced breaks */
+/* Disable automatic hyphenation in monospace content. */
 code, pre, kbd, samp {
   overflow-wrap: normal;
   word-break: normal;
@@ -760,12 +760,16 @@ code {
   background: var(--nav-bg);
   border: thin solid color-mix(in srgb, var(--border-2) 70%, var(--accent) 30%);
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /*
  * Code blocks
  */
 pre {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
   background: #000;
   color: #39ff14;
   border: thin solid #0f5f0f;
@@ -807,6 +811,8 @@ address {
 }
 
 pre code {
+  white-space: inherit;
+  overflow-wrap: inherit;
   color: inherit;
   background: transparent;
   border: none;
