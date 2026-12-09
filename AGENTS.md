@@ -116,6 +116,9 @@ build-like steps, and they modify tracked files.
   centered headings above their tables; `figcaption` elements are centered,
   italic subheadings below their images. Keep these styles on the elements
   rather than adding presentational markup to page HTML.
+- Use the article `nav.toc` and ordered-list markup for contents indexes on
+  public pages such as `contribute.html` and `manifesto.html`. Link to existing
+  section IDs to preserve deep links.
 - Let inline code wrap long tokens. Keep preformatted lines intact and confine
   horizontal scrolling to the code block within the main content panel.
 - Respect the site license in `license.html`. Scripts and `styles.css` are
