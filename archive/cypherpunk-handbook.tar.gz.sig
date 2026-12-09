@@ -1,2 +1,2 @@
 untrusted comment: verify with cypherpunk-handbook.pub
-RWQO6UVpxkLnIU+yqLOGFoEegFoN2Ck+BUxSGw3Ze9tz7Eq1hpuky8mrmCxVDRTC1MednoSv7jqJ5V3oke49uLaiDwKY4i5OsAc=
+RWQO6UVpxkLnIUOkFO0s7E0/sAxQS8wrvLflkkhhFKivzjmgmQrYNHRQ5vDrR0XpPOVgtA85OKWXqsDLtn+oAS0ybOvyr4EP8QU=
