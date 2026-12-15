@@ -125,6 +125,13 @@ build-like steps, and they modify tracked files.
   separately ISC-like; do not relicense either. Content outside the site
   license needs an explicit `EXCEPTIONS:` notice as described in
   `contribute.html`.
+- Keep SimpleX group invite links complete and verbatim. They use the
+  `simplex:/contact#/` form with percent-encoded `smp` and `data` payloads;
+  escape `&` as `&amp;` in HTML and never split the quoted URL value across
+  lines when tidy wraps a tag. Update every reference to the same group,
+  including the QR wrapper anchor on `contact.html`, without editing the
+  binary `images/simplex-qr.png` during a link-only change; the owner
+  regenerates the QR image separately.
 - Keep root-relative feed `<link>` and `<guid>` values. `t/integrity.t` rejects
   absolute feed URLs.
 

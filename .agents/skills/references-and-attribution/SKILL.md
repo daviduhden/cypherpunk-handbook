@@ -79,6 +79,22 @@ This skill governs how the source and its terms are recorded.
 10. **Validate links offline first.** Use the repository's offline checks
     before considering any network request.
 
+## SimpleX group invite links
+
+SimpleX group invites use `simplex:/contact#/` URLs whose percent-encoded `smp`
+and `data` payloads identify the server and group. Preserve the operator-provided
+value exactly, including its fragment, and escape only raw `&` separators as
+`&amp;` for HTML attributes. Keep the quoted URL on one physical line; tidy may
+place the attribute on an indented line or move anchor text to the next line,
+but must not introduce a newline inside the URL.
+
+Apply a group change consistently to every copy of that group link:
+`contact.html` contains both the visible invite link and the anchor around
+`images/simplex-qr.png`, `contribute.html` links to the handbook group, and
+`articles/openbsd.html` carries the separate OpenBSD group link. A link-only
+update must not regenerate or replace the QR image; the repository owner
+handles that binary asset separately.
+
 ## Validation
 
 - Every new citation has a title, publisher/author, URL, and date or version.
