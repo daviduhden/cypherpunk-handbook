@@ -131,7 +131,10 @@ build-like steps, and they modify tracked files.
   lines when tidy wraps a tag. Update every reference to the same group,
   including the QR wrapper anchor on `contact.html`, without editing the
   binary `images/simplex-qr.png` during a link-only change; the owner
-  regenerates the QR image separately.
+  regenerates the QR image separately. When preparing a regenerated QR image,
+  trim only the outer transparent padding while keeping the white quiet zone,
+  clean metadata with `mat2 --inplace images/simplex-qr.png`, and verify the
+  resulting square image remains scannable.
 - Keep root-relative feed `<link>` and `<guid>` values. `t/integrity.t` rejects
   absolute feed URLs.
 
