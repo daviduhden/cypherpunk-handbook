@@ -95,11 +95,12 @@ Apply a group change consistently to every copy of that group link:
 update must not regenerate or replace the QR image; the repository owner
 handles that binary asset separately.
 
-When replacing the QR image, trim only the outer transparent padding rather
-than the white QR quiet zone; the image should be a tight square around the
-scannable code. Strip embedded metadata from the final PNG with
-`mat2 --inplace images/simplex-qr.png`, verify the dimensions and white border
-remain intact, and include the optimized image in the same commit.
+When explicitly asked to replace the QR image, encode the complete native
+URI, including raw ampersands and the fragment. Generate the raster at an
+integer pixel scale with a four-module white quiet zone. Strip embedded
+metadata with `mat2 --inplace images/simplex-qr.png`, then decode the final
+PNG and confirm its payload matches the QR wrapper anchor after HTML entity
+decoding. Keep the updated links and image together.
 
 ## Validation
 

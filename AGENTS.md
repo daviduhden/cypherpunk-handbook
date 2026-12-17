@@ -117,8 +117,9 @@ build-like steps, and they modify tracked files.
   italic subheadings below their images. Keep these styles on the elements
   rather than adding presentational markup to page HTML.
 - Use the article `nav.toc` and ordered-list markup for contents indexes on
-  public pages such as `contribute.html` and `manifesto.html`. Link to existing
-  section IDs to preserve deep links.
+  public pages such as `contact.html`, `contribute.html`, and `manifesto.html`.
+  Link to existing section IDs to preserve deep links. On Contact, use
+  `toc-level-3` for Group Rules so it appears under the SimpleX group.
 - Let inline code wrap long tokens. Keep preformatted lines intact and confine
   horizontal scrolling to the code block within the main content panel.
 - Respect the site license in `license.html`. Scripts and `styles.css` are
@@ -129,12 +130,13 @@ build-like steps, and they modify tracked files.
   `simplex:/contact#/` form with percent-encoded `smp` and `data` payloads;
   escape `&` as `&amp;` in HTML and never split the quoted URL value across
   lines when tidy wraps a tag. Update every reference to the same group,
-  including the QR wrapper anchor on `contact.html`, without editing the
-  binary `images/simplex-qr.png` during a link-only change; the owner
-  regenerates the QR image separately. When preparing a regenerated QR image,
-  trim only the outer transparent padding while keeping the white quiet zone,
-  clean metadata with `mat2 --inplace images/simplex-qr.png`, and verify the
-  resulting square image remains scannable.
+  including the QR wrapper anchor on `contact.html`. Regenerate
+  `images/simplex-qr.png` when requested. Preserve a four-module white quiet
+  zone, strip metadata with `mat2 --inplace images/simplex-qr.png`, and decode
+  the final image to verify that its URI matches the anchor.
+- Keep the SimpleX group rules before the invitation and QR on
+  `contact.html` so readers can see the eligibility and consent terms
+  before choosing to join.
 - Keep root-relative feed `<link>` and `<guid>` values. `t/integrity.t` rejects
   absolute feed URLs.
 
