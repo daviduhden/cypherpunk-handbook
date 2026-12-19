@@ -1,0 +1,84 @@
+name: Shell Analysis
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: shell-analysis-${{ github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify and extract ShellCheck
+        working-directory: ${{ runner.temp }}
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz \
+            --output shellcheck.tar.xz
+          echo '28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754  shellcheck.tar.xz' | sha256sum --check
+          tar -xJf shellcheck.tar.xz shellcheck-v0.12.0/shellcheck
+
+      - name: Analyze POSIX media scripts and generate SARIF
+        shell: bash
+        run: |
+          # ShellCheck selects the dialect from each script's shebang.
+          scripts=(scripts/html2ogg.sh scripts/svg2png.sh)
+          printf 'Analyzing %s\n' "${scripts[@]}"
+          status=0
+          "$RUNNER_TEMP/shellcheck-v0.12.0/shellcheck" --format=json \
+            "${scripts[@]}" > "$RUNNER_TEMP/findings.json" || status=$?
+          # Exit 1 reports findings. Other failures must stop the job.
+          if (( status > 1 )); then exit "$status"; fi
+          jq -e '
+            def severity:
+              if . == "error" then "error"
+              elif . == "warning" then "warning"
+              elif . == "info" or . == "style" then "note"
+              else error("Unknown ShellCheck severity") end;
+            {
+              version: "2.1.0",
+              runs: [{
+                tool: {driver: {
+                  name: "ShellCheck", semanticVersion: "0.12.0",
+                  informationUri: "https://www.shellcheck.net/",
+                  rules: (unique_by(.code) | map({
+                    id: "SC\(.code)",
+                    helpUri: "https://www.shellcheck.net/wiki/SC\(.code)"
+                  }))
+                }},
+                results: map({
+                  ruleId: "SC\(.code)", level: (.level | severity),
+                  message: {text: .message},
+                  locations: [{physicalLocation: {
+                    artifactLocation: {uri: .file},
+                    region: {startLine: .line, startColumn: .column}
+                  }}]
+                })
+              }]
+            }
+          ' "$RUNNER_TEMP/findings.json" > "$RUNNER_TEMP/shellcheck.sarif"
+          jq -e --argjson status "$status" '
+            .runs[0].results | length as $count |
+            ($count > 0) == ($status == 1)
+          ' "$RUNNER_TEMP/shellcheck.sarif"
+
+      - name: Upload ShellCheck diagnostics
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: ${{ runner.temp }}/shellcheck.sarif
+          category: shellcheck
+          wait-for-processing: true
