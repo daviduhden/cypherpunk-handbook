@@ -198,6 +198,11 @@ Load the matching skill before acting:
 - Validation tool: `scripts/validate-website.pl`
 - Archive workflow: `.github/workflows/archive.yml`
 
+## Security maintenance
+
+Keep the private report link in `.github/SECURITY.md` and the issue chooser
+aligned. Verify private reporting in GitHub before changing either link.
+
 ## Continuous Agent & Skills Maintenance
 
 Every repository change MUST trigger an Agent & Skills Maintenance Review.
