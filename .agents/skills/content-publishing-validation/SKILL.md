@@ -217,3 +217,12 @@ is read-only and is required even when a task restricts execution of project
 scripts; this does not authorize running installers or changing the host.
 Report checks actually performed. A structural pass does not prove semantic
 relevance, and a task is incomplete until synchronization is validated.
+
+## Archive revision checks
+
+Check the dispatch SHA against remote main after checkout and immediately
+before publication. The committed tree must retain every input outside the
+tar, checksum and signature. A stale run must be dispatched anew from the
+current main revision. Coordinate a quiet publication window because the
+last read and the push are separate operations. Verify the guard offline
+with `prove t/archive-source.t`, without running the archive workflow.
