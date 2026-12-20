@@ -29,6 +29,8 @@ jobs:
           lfs: true
           fetch-depth: 0
           persist-credentials: false
+      - name: Verify the selected main revision
+        run: sh .github/scripts/check-archive-source.sh start
 
       # ----------------------------
       # Install dependencies
@@ -324,6 +326,7 @@ jobs:
 
           if [ -n "$(git status --porcelain)" ]; then
             git commit -m "Archive website (updated $(date -u +'%Y-%m-%d'))"
+            sh .github/scripts/check-archive-source.sh publish
             git push --force origin main
           else
             echo "No changes to commit."
