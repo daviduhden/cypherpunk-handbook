@@ -39,4 +39,4 @@ Run the relevant existing checks from `AGENTS.md`; the complete Perl suite is `p
 
 ## Repository-only documentation
 
-Root-level GitHub documents, agent instructions, `docs/`, test files, and development configuration are for maintainers. Do not add them to public page content or generated feed entries. The archive workflow and server synchronization explicitly filter these known repository paths while keeping the source files versioned in GitHub. Do not exclude all Markdown files: some projects may use Markdown as public content.
+Root-level GitHub documents, agent instructions, `docs/`, test files, and development configuration are for maintainers. Do not add them to public page content or generated feed entries. The archive workflow excludes all Markdown files (`*.md`) and other known repository paths while keeping the source files versioned in GitHub; server synchronization uses its own documented path filters. Do not broadly exclude hidden files: some hidden files may be public content.

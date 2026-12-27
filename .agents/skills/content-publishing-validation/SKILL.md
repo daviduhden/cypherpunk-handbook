@@ -143,11 +143,11 @@ force-pushes `main`. It does not run site tests or linters. The separate
 validates only the shared agent-knowledge contract. Never invoke the archive
 workflow's destructive steps locally.
 
-The source tar excludes GitHub and maintainer Markdown, VCS metadata, agent
-instructions, development configuration, tests, caches, and known editor
-backups while retaining public site files. Keep the same internal-path policy
-in the OpenBSD server sync; exclude only verified repository-only paths rather
-than all Markdown or hidden files.
+The source tar excludes all Markdown documentation (`*.md`), VCS metadata,
+agent instructions, development configuration, tests, caches, and known editor
+backups while retaining public site files. The OpenBSD server sync applies its
+own documented internal-path policy; exclude only verified repository-only
+paths rather than all hidden files.
 
 ## Minimum matrix
 

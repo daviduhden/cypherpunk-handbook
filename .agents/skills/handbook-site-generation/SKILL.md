@@ -41,10 +41,11 @@ and its `<head>` lacks the current canonical, description, and OpenGraph
 metadata used by published articles. Do not treat it as a renderer or copy it
 without adding the required metadata.
 
-The archive and OpenBSD sync omit a maintained set of repository-only
-documentation, VCS metadata, agent instructions, tooling configuration, tests,
-and caches. Keep generated feeds, article metadata, images, and normal public
-assets eligible for publication. Do not use a blanket `.md` or hidden-file
+The archive excludes all Markdown files (`*.md`) plus a maintained set of
+repository-only documentation, VCS metadata, agent instructions, tooling
+configuration, tests, and caches. Keep generated feeds, article metadata,
+images, and normal public assets eligible for publication. The OpenBSD sync
+keeps its own documented internal-path policy; do not use a blanket hidden-file
 exclusion.
 
 ## Mirror endpoints

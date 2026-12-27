@@ -101,12 +101,12 @@ is not a local build command and should not be triggered for documentation work.
 The repository contains no hosting, server, CSP, or response-header
 configuration.
 
-The archive omits GitHub and maintainer documentation, VCS metadata, agent
-instructions, development settings, test and cache directories, and known
-editor backup files. These remain tracked in GitHub. It does not exclude
-Markdown or hidden files broadly; public resources such as article metadata,
-feeds, images, `robots.txt`, and `sitemap.xml` stay in the bundle. The OpenBSD
-sync script applies the same internal-file policy and removes known stale
+The archive omits GitHub and maintainer documentation (all Markdown files), VCS
+metadata, agent instructions, development settings, test and cache directories,
+and known editor backup files. These remain tracked in GitHub. It does not
+exclude hidden files broadly; public resources such as article metadata, feeds,
+images, `robots.txt`, and `sitemap.xml` stay in the bundle. The OpenBSD sync
+script applies its own documented internal-file policy and removes known stale
 exclusions from the document root while preserving its active `.sync.lock`.
 
 ## Maintenance boundaries

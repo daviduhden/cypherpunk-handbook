@@ -11,7 +11,7 @@ Cypherpunk Handbook is a static, hand-authored website about privacy, security, 
 - `feeds/` and `sitemap.xml` contain generated public discovery files.
 - `scripts/` contains Perl and shell maintenance utilities; `t/` contains their test suite.
 - `archive/` contains signed release artifacts maintained by the archive workflow.
-- `.github/`, root Markdown documentation, `AGENTS.md`, `docs/`, and development configuration are repository-only material and are omitted from site archives and server synchronization.
+- `.github/`, Markdown documentation (`*.md`), `AGENTS.md`, `docs/`, and development configuration are repository-only material and are omitted from site archives and server synchronization.
 
 ## Technologies and requirements
 
@@ -31,7 +31,7 @@ Run the existing Perl test suite with `prove -lr t` from the repository root. Th
 
 ## Archiving and deployment
 
-The scheduled or manually dispatched GitHub Actions archive workflow creates a source tarball, checksum, and signature. It is an archival process, not a site build or deployment. It excludes repository documentation, VCS metadata, agent instructions, development tooling, tests, caches, archive output, and temporary archive files. The separate [`scripts` repository](https://github.com/daviduhden/scripts/blob/main/openbsd/sync-website.ksh) contains the OpenBSD synchronization script used for server updates; its repository settings and operational steps are documented there. Do not copy a Git checkout or its `.git` directory into a public document root.
+The scheduled or manually dispatched GitHub Actions archive workflow creates a source tarball, checksum, and signature. It is an archival process, not a site build or deployment. It excludes repository documentation (all Markdown files), VCS metadata, agent instructions, development tooling, tests, caches, archive output, and temporary archive files. The separate [`scripts` repository](https://github.com/daviduhden/scripts/blob/main/openbsd/sync-website.ksh) contains the OpenBSD synchronization script used for server updates; its repository settings and operational steps are documented there. Do not copy a Git checkout or its `.git` directory into a public document root.
 
 ## License
 

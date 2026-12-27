@@ -148,8 +148,8 @@ build-like steps, and they modify tracked files.
 - Do not edit `.github/workflows/archive.yml` or the LFS rule in
   `.gitattributes` unless explicitly asked. When archive membership is changed,
   preserve all triggers and signing/history steps, and keep repository-only
-  documentation and development files out of the tarball. Never run
-  `git filter-repo`, force-push, or reproduce the signing step.
+  documentation (all `*.md` files) and development files out of the tarball.
+  Never run `git filter-repo`, force-push, or reproduce the signing step.
 - Dependency pins in the archive workflow are the only routine exception, and
   only when a task explicitly authorizes it. Such a change must preserve the
   triggers, permissions, environment, secret handling, and the
