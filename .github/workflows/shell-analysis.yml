@@ -10,12 +10,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  shellcheck:
+  maintenance-tests:
+    name: Site maintenance tests
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: read
-      security-events: write
+    steps:
+      - name: Check out site sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install HTML validator for link tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tidy
+          tidy -v
+      - name: Run offline regression tests
+        run: prove t
+
+  shellcheck:
+    name: shellcheck
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write # Publish ShellCheck SARIF for this revision
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -32,14 +52,19 @@ jobs:
           echo '28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754  shellcheck.tar.xz' | sha256sum --check
           tar -xJf shellcheck.tar.xz shellcheck-v0.12.0/shellcheck
 
-      - name: Analyze POSIX media scripts and generate SARIF
+      - name: Analyze tracked shell scripts and generate SARIF
         shell: bash
         run: |
           # ShellCheck selects the dialect from each script's shebang.
-          scripts=(scripts/html2ogg.sh scripts/svg2png.sh)
+          git ls-files -z -- '*.sh' '*.bash' '*.ksh' > "$RUNNER_TEMP/scripts"
+          mapfile -d '' -t scripts < "$RUNNER_TEMP/scripts"
+          if (( ${#scripts[@]} == 0 )); then
+            echo "No tracked scripts found" >&2
+            exit 1
+          fi
           printf 'Analyzing %s\n' "${scripts[@]}"
           status=0
-          "$RUNNER_TEMP/shellcheck-v0.12.0/shellcheck" --format=json \
+          "$RUNNER_TEMP/shellcheck-v0.12.0/shellcheck" --format=json -- \
             "${scripts[@]}" > "$RUNNER_TEMP/findings.json" || status=$?
           # Exit 1 reports findings. Other failures must stop the job.
           if (( status > 1 )); then exit "$status"; fi

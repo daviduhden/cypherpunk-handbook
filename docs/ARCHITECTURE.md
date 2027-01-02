@@ -92,6 +92,7 @@ verified from the repository.
 | `scripts/openbsd-tools.txt` | Informational mapping from tools to OpenBSD ports; scripts do not parse it. |
 | `data/articles.json` | Maps each article key to filename, first-publication date, and exact English `<h1>` title. `pubdate` is not the last-modified `<time>` used by the feed. |
 | `.github/workflows/agent-knowledge-validation.yml` | Runs the shared contract tests and worktree gate on manual dispatch with read-only repository permission. |
+| `.github/workflows/shell-analysis.yml` | Manual offline maintenance tests and ShellCheck on tracked shell files. Only the analysis job can upload SARIF. |
 | `.github/workflows/archive.yml` | Runs only on manual dispatch. It creates a tarball, checksum, and signature, then pushes a direct child of the selected `main` commit. It does not test, build, or deploy the site. |
 
 The archive workflow retrieves `signify` over the network (with clearnet/Tor

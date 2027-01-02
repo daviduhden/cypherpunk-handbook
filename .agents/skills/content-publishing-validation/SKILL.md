@@ -229,6 +229,12 @@ Only HTTPS upgrades and trailing slashes derived from the source can
 be applied automatically. Review all other proposals, including archive
 snapshots, before editing a page. Keep `t/external-links.t` offline.
 
+## Maintenance CI
+
+Use the manual Shell Analysis workflow for `prove t` and ShellCheck.
+Check both read-only test results and the processed SARIF on the same
+revision. The suite uses Tidy and simulated media and remote services.
+
 ## Archive revision checks
 
 Check the dispatch SHA against remote main after checkout and immediately

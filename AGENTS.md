@@ -162,7 +162,7 @@ build-like steps, and they modify tracked files.
   fallback order. To update, confirm the release and peeled commit from
   upstream, change the version/commit values and their explanatory comment
   together, and do not reintroduce "latest tag" discovery.
-- Both workflows pin `actions/checkout` to v7.0.1
+- All three workflows pin `actions/checkout` to v7.0.1
   (`3d3c42e5aac5ba805825da76410c181273ba90b1`) by full commit SHA. Never
   restore a floating `@v4` tag; update the SHA and its version comment
   together and validate with `actionlint`.
@@ -215,7 +215,9 @@ release tags and keep each full SHA and version comment in sync.
 Keep the manual validation job within its 15-minute budget. Repeated
 dispatches at the same commit supersede earlier validation runs.
 Run `.github/workflows/shell-analysis.yml` manually after shell changes.
-Keep its file list aligned with the media conversion helpers.
+Check that it analyzes all tracked shell helpers including
+`.github/scripts/check-archive-source.sh`. Its separate read-only job
+installs Tidy and runs `prove t` with simulated media and link requests.
 Verify the ShellCheck archive checksum when updating the tool. Only the
 analysis job needs security event write access for SARIF uploads.
 
