@@ -251,7 +251,8 @@ After each change:
 For validator output changes, check both the human and machine formats.
 Keep control characters in file names escaped in terminal output and
 preserve the original paths in decoded JSON. Neither rendering mode changes
-the status or exit code.
+the status or exit code. Include Unicode separators as well as ASCII
+controls when checking this distinction.
 
 Run the validator tests with
 `prove tests/agent_knowledge_validator/test_validator.pl`.

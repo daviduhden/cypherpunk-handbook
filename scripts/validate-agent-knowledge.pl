@@ -2089,7 +2089,8 @@ sub main {
     print_report( $report, $arguments->{format} );
     if ( $execution_code == 2 ) {
         if ( $arguments->{format} eq 'json' ) {
-            print STDERR 'validator execution error: ', terminal_text($detail), "\n";
+            print STDERR 'validator execution error: ', terminal_text($detail),
+              "\n";
         }
         return 2;
     }
