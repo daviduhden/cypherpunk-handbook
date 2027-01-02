@@ -248,6 +248,11 @@ After each change:
    result. Warnings require human review; a structural pass does not establish
    semantic relevance.
 
+For validator output changes, check both the human and machine formats.
+Keep control characters in file names escaped in terminal output and
+preserve the original paths in decoded JSON. Neither rendering mode changes
+the status or exit code.
+
 Run the validator tests with
 `prove tests/agent_knowledge_validator/test_validator.pl`.
 The validator is read-only and uses Perl 5.14+ (JSON::PP core) and the standard library. It

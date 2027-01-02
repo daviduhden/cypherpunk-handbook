@@ -302,6 +302,25 @@ sub test_untracked_project_file_is_discovered {
         'untracked project file is listed' );
 }
 
+sub test_text_escapes_controls_without_changing_json_paths {
+    my $fixture = new_repository();
+    my $path    = "src/name\tpart\x1B.txt";
+    write_file( $fixture->{repo}, $path, "VALUE = 3\n" );
+    my $text = run_validator( $fixture->{repo}, '--scope', 'worktree' );
+    is( $text->{status}, 1, 'text preserves the validation failure' );
+    ok( $text->{stdout} !~ /[\t\x1B]/, 'no literal controls in file names' );
+    ok( index( $text->{stdout}, 'src/name\x{9}part\x{1B}.txt' ) >= 0,
+        'text identifies each control character' );
+
+    my $json = run_validator( $fixture->{repo}, '--scope', 'worktree',
+        '--format', 'json' );
+    is( $json->{status}, 1, 'JSON preserves the validation failure' );
+    my $report = JSON::PP::decode_json( $json->{stdout} );
+    my ($sync) = grep { $_->{rule_id} eq 'AK001' } @{ $report->{checks} };
+    ok( scalar( grep { $_ eq $path } @{ $sync->{files} } ),
+        'JSON keeps the original path' );
+}
+
 sub test_renamed_project_file_is_discovered {
     my $fixture = new_repository();
     git_ok( $fixture->{repo}, 'mv', 'src/example.txt', 'src/renamed.txt' );
@@ -348,6 +367,15 @@ sub test_missing_revision_returns_execution_error {
         '--base', 'missing', '--head', 'HEAD', );
     is( $result->{status}, 2, 'missing revision exits 2' );
     like( $result->{stdout}, qr/\[FAIL\] AK005/, 'AK005 fails' );
+
+    my $json = run_validator(
+        $fixture->{repo}, '--scope', 'range', '--base', "missing\tref",
+        '--head', 'HEAD', '--format', 'json',
+    );
+    is( $json->{status}, 2, 'JSON preserves the execution error' );
+    ok( $json->{stderr} !~ /\t/, 'escape controls in diagnostic output' );
+    ok( index( $json->{stderr}, 'missing\x{9}ref' ) >= 0,
+        'diagnostic keeps the revision readable' );
 }
 
 sub test_invalid_configuration_returns_execution_error {
@@ -483,6 +511,7 @@ test_cosmetic_knowledge_change_fails_ak001_and_ak004();
 test_malformed_skill_fails_ak002();
 test_broken_internal_reference_fails_ak003();
 test_untracked_project_file_is_discovered();
+test_text_escapes_controls_without_changing_json_paths();
 test_renamed_project_file_is_discovered();
 test_deleted_project_file_is_discovered();
 test_staged_and_unstaged_changes_are_combined();
