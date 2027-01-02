@@ -6,6 +6,7 @@ use strict;
 use warnings;
 
 use FindBin;
+use Cwd qw(getcwd);
 use lib "$FindBin::Bin/lib";
 use Test::More;
 use TestSite   qw(script run run_input slurp spew);
@@ -28,7 +29,7 @@ my $espeak_ok =
     "#!/bin/sh\ncat >/dev/null\n"
   . "while [ \$# -gt 0 ]; do case \"\$1\" in -w) shift; : >\"\$1\";; esac; shift; done\n";
 my $ffmpeg_ok =
-  "#!/bin/sh\nlast=\nfor a in \"\$@\"; do last=\$a; done\n: >\"\$last\"\n";
+  "#!/bin/sh\nlast=\nfor a in \"\$@\"; do last=\$a; done\nprintf ogg >\"\$last\"\n";
 my $rsvg_ok =
 "#!/bin/sh\nout=\nfor a in \"\$@\"; do case \"\$a\" in --output=*) out=\${a#--output=};; esac; done\n: >\"\$out\"\n";
 
@@ -58,6 +59,62 @@ my $rsvg_ok =
     my @remaining = grep { !/^\.\.?$/s } readdir $dh;
     closedir $dh;
     is_deeply( \@remaining, [], 'temporary file cleaned up' );
+}
+
+# Exercise a literal option-like filename and same-directory replacement.
+{
+    my $bin = mkstubs(
+        pandoc => <<'SH',
+#!/bin/sh
+[ "$4" = "./-chapter one.html" ] || exit 3
+echo 'some text'
+SH
+        'espeak-ng' => $espeak_ok,
+        ffmpeg => $ffmpeg_ok,
+    );
+    my $dir = tempdir( CLEANUP => 1 );
+    my $converter = script('html2ogg.sh');
+    my $cwd = getcwd();
+    local $ENV{PATH} = "$bin:$ENV{PATH}";
+    chdir $dir or die $!;
+    spew( '-chapter one.html', '<p>text</p>' );
+    spew( '-chapter one.ogg', 'prior' );
+    my $r = run_input( "1\n", $sh, $converter, '-chapter one.html' );
+    is( $r->{status}, 0, 'option-like input is a single local path' );
+    is( slurp('-chapter one.ogg'), 'ogg', 'the completed recording replaces the old one' );
+    chdir $cwd or die $!;
+}
+
+{
+    my $bin = mkstubs(
+        pandoc => $pandoc_ok,
+        'espeak-ng' => $espeak_ok,
+        ffmpeg => $ffmpeg_ok,
+    );
+    my $dir = tempdir( CLEANUP => 1 );
+    local $ENV{PATH} = "$bin:$ENV{PATH}";
+    spew( "$dir/chapter.html", '<p>text</p>' );
+    spew( "$dir/prior.ogg", 'prior' );
+    symlink 'prior.ogg', "$dir/chapter.ogg" or die $!;
+    my $r = run_input( "2\n", $sh, script('html2ogg.sh'), "$dir/chapter.html" );
+    isnt( $r->{status}, 0, 'reject a linked destination' );
+    is( slurp("$dir/prior.ogg"), 'prior', 'the prior recording is intact' );
+}
+
+# A failed encoder cannot replace a completed recording.
+{
+    my $bin = mkstubs(
+        pandoc => $pandoc_ok,
+        'espeak-ng' => $espeak_ok,
+        ffmpeg => "#!/bin/sh\nexit 2\n",
+    );
+    my $dir = tempdir( CLEANUP => 1 );
+    local $ENV{PATH} = "$bin:$ENV{PATH}";
+    spew( "$dir/chapter.html", '<p>text</p>' );
+    spew( "$dir/chapter.ogg", 'prior' );
+    my $r = run_input( "1\n", $sh, script('html2ogg.sh'), "$dir/chapter.html" );
+    isnt( $r->{status}, 0, 'encoder failure aborts' );
+    is( slurp("$dir/chapter.ogg"), 'prior', 'keep the last good output' );
 }
 
 # html2ogg: pandoc failure aborts without producing output

@@ -199,6 +199,13 @@ Load the matching skill before acting:
 - Validation tool: `scripts/validate-website.pl`
 - Archive workflow: `.github/workflows/archive.yml`
 
+## Audio conversion
+
+Treat HTML arguments as local paths. Run media tools inside a private
+workspace and publish the Ogg recording with a same-directory rename.
+Keep the original output intact on failure. The publisher uses Perl core
+modules. Exercise literal filenames and output replacement in `t/shell.t`.
+
 ## Security maintenance
 
 Keep the private report link in `.github/SECURITY.md` and the issue chooser
