@@ -218,6 +218,17 @@ scripts; this does not authorize running installers or changing the host.
 Report checks actually performed. A structural pass does not prove semantic
 relevance, and a task is incomplete until synchronization is validated.
 
+## External link policy
+
+Use `--check-links-external` only with explicit permission for direct
+network access. The checker ignores curl configuration files and refuses
+proxy environment variables. Keep onion and I2P addresses out of DNS.
+`scripts/SiteLinks.pm` checks every hop, pins public DNS answers and
+allows only HTTPS redirects. Treat blocked requests as unverified.
+Only HTTPS upgrades and trailing slashes derived from the source can
+be applied automatically. Review all other proposals, including archive
+snapshots, before editing a page. Keep `t/external-links.t` offline.
+
 ## Archive revision checks
 
 Check the dispatch SHA against remote main after checkout and immediately
