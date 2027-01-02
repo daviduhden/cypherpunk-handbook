@@ -26,7 +26,7 @@ index.html ──includes JSON-LD data only; there are no standalone browser JS 
 scripts/validate-agent-knowledge.pl ──read-only policy and instruction gate
 scripts/*.pl and scripts/*.sh ──manual site maintenance and validation
 .github/workflows/agent-knowledge-validation.yml ──read-only PR tests and range gate
-.github/workflows/archive.yml ──daily/manual archive, signing, history rewrite, force-push
+.github/workflows/archive.yml ──manual archive, signing, fast-forward update
 ```
 
 The feed generator recursively scans `articles/**/*.html` except
@@ -92,7 +92,7 @@ verified from the repository.
 | `scripts/openbsd-tools.txt` | Informational mapping from tools to OpenBSD ports; scripts do not parse it. |
 | `data/articles.json` | Maps each article key to filename, first-publication date, and exact English `<h1>` title. `pubdate` is not the last-modified `<time>` used by the feed. |
 | `.github/workflows/agent-knowledge-validation.yml` | Runs the shared contract tests and worktree gate on manual dispatch with read-only repository permission. |
-| `.github/workflows/archive.yml` | Runs only on manual dispatch. It creates a tarball, checksum, and signature, then rewrites history and force-pushes `main`. It does not test, build, or deploy the site. |
+| `.github/workflows/archive.yml` | Runs only on manual dispatch. It creates a tarball, checksum, and signature, then pushes a direct child of the selected `main` commit. It does not test, build, or deploy the site. |
 
 The archive workflow retrieves `signify` over the network (with clearnet/Tor
 and package fallbacks), uses the `SIGNIFY_KEY` secret to sign the checksum, and
@@ -129,4 +129,5 @@ exclusions from the document root while preserving its active `.sync.lock`.
   generated-file relationships; generator and interactive-helper tests use
   temporary fixtures; `t/reproducible.t` regenerates outputs in a temporary
   repository copy. `t/links.t` requires `tidy` and skips when it is unavailable.
-- The archive workflow rewrites repository history and force-pushes `main`.
+- The archive workflow preserves Git history and prior LFS pointers.
+  A competing push requires a new dispatch from the latest `main`.

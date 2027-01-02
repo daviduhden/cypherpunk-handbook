@@ -84,7 +84,8 @@ build-like steps, and they modify tracked files.
   `.github/workflows/archive.yml` are manual-only (`workflow_dispatch`). The
   agent workflow executes the shared validator contract tests and worktree
   gate; the archive workflow separately archives, signs, commits, and
-  force-pushes. Do not trigger or edit either for routine validation.
+  pushes a direct child of the selected main revision. Never rewrite
+  history. Do not trigger the archive workflow for validation.
 - For documentation-only changes, still check YAML, relative paths, commands,
   `git diff --check`, and the final diff. Full site tests are not required
   unless the change touches site sources or generated artifacts.
@@ -147,14 +148,14 @@ build-like steps, and they modify tracked files.
   not the tarball.
 - Do not edit `.github/workflows/archive.yml` or the LFS rule in
   `.gitattributes` unless explicitly asked. When archive membership is changed,
-  preserve all triggers and signing/history steps, and keep repository-only
+  preserve all triggers, signing steps and the fast-forward push, and keep repository-only
   documentation (all `*.md` files) and development files out of the tarball.
   Never run `git filter-repo`, force-push, or reproduce the signing step.
 - Dependency pins in the archive workflow are the only routine exception, and
   only when a task explicitly authorizes it. Such a change must preserve the
   triggers, permissions, environment, secret handling, and the
   signing/archive/push steps. The toolchain is pinned for supply-chain
-  integrity: `git-filter-repo==2.47.0` (reviewed stable release) and `signify`
+  integrity. The workflow checks the `signify`
   tag `v33` (`133c411404447c761b167be4118fc0dad01d30d4`). `clone_signify`
   clones that tag, then fails the attempt if `git rev-parse HEAD` differs from
   the pinned commit; keep the clearnet -> Tor -> `signify-openbsd` package

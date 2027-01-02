@@ -137,8 +137,8 @@ documentation. Instead:
 ### CI and archives
 
 `.github/workflows/archive.yml` is manual-only and starts with `workflow_dispatch`. It builds
-and signs the archive, rewrites history with `git filter-repo`, and
-force-pushes `main`. It does not run site tests or linters. The separate
+and signs the archive, then pushes a direct child of the selected
+`main` revision. It does not run site tests or linters. The separate
 `.github/workflows/agent-knowledge-validation.yml` workflow is read-only and
 validates only the shared agent-knowledge contract. Never invoke the archive
 workflow's destructive steps locally.
@@ -223,6 +223,7 @@ relevance, and a task is incomplete until synchronization is validated.
 Check the dispatch SHA against remote main after checkout and immediately
 before publication. The committed tree must retain every input outside the
 tar, checksum and signature. A stale run must be dispatched anew from the
-current main revision. Coordinate a quiet publication window because the
-last read and the push are separate operations. Verify the guard offline
+current main revision. Only a direct child of the dispatch revision
+can pass the guard. Use an ordinary push so Git rejects any competing
+update after the last check. Verify the guard offline
 with `prove t/archive-source.t`, without running the archive workflow.

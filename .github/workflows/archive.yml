@@ -1,5 +1,5 @@
 ---
-name: Archive website (LFS + history cleanup)
+name: Archive website (Git LFS)
 
 'on':
   workflow_dispatch:
@@ -15,7 +15,7 @@ jobs:
     name: Archive and sign
     runs-on: ubuntu-latest
     permissions:
-      contents: write # required to rewrite history and force-push the archive commit
+      contents: write # required for the fast-forward archive update
     environment:
       name: archive-signing
 
@@ -40,8 +40,6 @@ jobs:
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y clang libbsd-dev
-          # Reviewed stable release; keep pinned for reproducible archives.
-          python3 -m pip install --upgrade "git-filter-repo==2.47.0"
 
       - name: Install signify (build from source or fall back to package)
         id: signify
@@ -270,20 +268,14 @@ jobs:
           git add .gitattributes
 
       # ----------------------------
-      # Remove old archive from history
+      # Stage the signed archive
       # ----------------------------
-      - name: Clean old archive from history
+      - name: Stage the signed archive
         if: steps.changes.outputs.changed == 'true'
         run: |
           set -euo pipefail
 
           REPO_NAME="$(basename "$GITHUB_REPOSITORY")"
-
-          # Remove previous archive versions from history
-          git filter-repo \
-            --path "archive/$REPO_NAME.tar.gz" \
-            --invert-paths \
-            --force
 
           # Copy new artifacts into the repository
           cp "$GITHUB_WORKSPACE/tmp_archive/$REPO_NAME.tar.gz" archive/
@@ -305,19 +297,17 @@ jobs:
         run: |
           set -euo pipefail
 
-          # Re-add origin remote (removed by git-filter-repo)
-          PROTO="https://x-access-token:"
-          REPO_PART="@github.com/${GITHUB_REPOSITORY}.git"
-          REPO_URL="${PROTO}${GH_TOKEN}${REPO_PART}"
-          git remote add origin "$REPO_URL"
-
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          if [ -n "$(git status --porcelain)" ]; then
-            git commit -m "Archive website (updated $(date -u +'%Y-%m-%d'))"
-            sh .github/scripts/check-archive-source.sh publish
-            git push --force origin main
-          else
-            echo "No changes to commit."
+          if git diff --cached --quiet --exit-code; then
+            echo "No archive changes to commit."
+            exit 0
           fi
+          git commit -m "Archive website (updated $(date -u +'%Y-%m-%d'))"
+          sh .github/scripts/check-archive-source.sh publish
+          # Let the server reject a concurrent update. Share credentials
+          # with Git LFS for this command only, without modifying origin.
+          git -c credential.helper= \
+            -c 'credential.https://github.com.helper=!gh auth git-credential' \
+            push origin HEAD:refs/heads/main
